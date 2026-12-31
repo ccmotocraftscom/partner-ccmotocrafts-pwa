@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0A192F">
+  <title>CC Motocrafts — Partner Billing &amp; Credit Wallet</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="site-config.js"></script>
+  <style>
+    :root { --navy:#0A192F; --gold:#C5A059; --bg:#F1F5F9; --card:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#CBD5E1; --blue:#1D4ED8; --green:#15803D; --red:#B91C1C; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    html, body { max-width:100%; overflow-x:hidden; background:var(--bg); color:var(--text); min-height:100vh; padding-bottom:max(40px,env(safe-area-inset-bottom)); }
+    .hidden { display:none !important; }
+    header { background:var(--navy); color:#FFF; padding:12px 14px; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:40; }
+    .hdr { max-width:1020px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .brand-title { font-size:15.5px; font-weight:900; }
+    .brand-sub { font-size:11px; color:#CBD5E1; }
+    .wallet-pill { background:rgba(197,160,89,0.16); border:1.5px solid var(--gold); color:#FDE68A; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+    .wrap { max-width:1020px; margin:0 auto; padding:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; box-shadow:0 2px 8px rgba(10,25,47,0.05); margin-bottom:14px; }
+    h2, h3 { color:var(--navy); margin-bottom:8px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--navy); margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:10px; font-size:14px; background:#FFF; color:var(--text); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:800; border:1px solid transparent; cursor:pointer; text-decoration:none; }
+    .btn-navy { background:var(--navy); color:#FFF; }
+    .btn-gold { background:var(--gold); color:var(--navy); }
+    .btn-blue { background:var(--blue); color:#FFF; }
+    .btn-green { background:var(--green); color:#FFF; }
+    .btn-outline { background:#FFF; color:var(--navy); border-color:var(--border); }
+    .btn-danger { background:#FEE2E2; color:var(--red); border-color:#FECACA; }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .tabs { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:10px 4px; margin-bottom:12px; scrollbar-width:none; }
+    .tabs::-webkit-scrollbar { display:none; }
+    .tab { display:inline-flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; flex-shrink:0; height:38px; padding:0 14px; border-radius:999px; font-size:12.5px; font-weight:800; background:#FFF; color:var(--navy); border:1.5px solid var(--border); cursor:pointer; }
+    .tab.active { background:var(--navy); color:#FFF; border-color:var(--gold); }
+    .sec { display:none; }
+    .sec.active { display:block; }
+    .mode-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; margin-bottom:14px; }
+    .mode-card { border:2px solid var(--border); border-radius:14px; padding:14px; background:#FFF; }
+    .mode-card.active-mode { border-color:var(--navy); background:#F8FAFC; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr)); gap:10px; margin-bottom:14px; }
+    .kpi { background:#FFF; border:1px solid var(--border); border-radius:12px; padding:12px; }
+    .kpi .k-lbl { font-size:11.5px; color:var(--muted); font-weight:700; }
+    .kpi .k-val { font-size:19px; font-weight:900; color:var(--navy); margin-top:4px; }
+    .wm-bar { background:#FFFBEB; border:1.5px solid #F59E0B; border-radius:12px; padding:10px 12px; font-size:12px; color:#92400E; margin-bottom:12px; }
+    .bill-preview { position:relative; border:1.5px solid var(--navy); border-radius:12px; padding:16px; background:#FFF; overflow:hidden; margin-top:12px; }
+    .wm-diagonal { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; font-size:28px; font-weight:900; color:rgba(10,25,47,0.16); transform:rotate(-24deg); letter-spacing:2px; user-select:none; }
+    .verified-stamp { position:absolute; top:10px; right:10px; background:#ECFDF5; color:#065F46; border:1.5px solid #10B981; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:900; }
+    .tbl-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; min-width:440px; }
+    th, td { border-bottom:1px solid var(--border); padding:7px 5px; text-align:left; }
+    .modal-bg { position:fixed; inset:0; background:rgba(10,25,47,0.75); z-index:90; display:flex; align-items:center; justify-content:center; padding:12px; overflow-y:auto; }
+    .modal-box { background:#FFF; border-radius:16px; width:100%; max-width:500px; max-height:92vh; overflow-y:auto; padding:18px; border:2px solid var(--gold); }
+    .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
+    .chip-btn { padding:7px 11px; border-radius:999px; border:1.5px solid var(--border); background:#F8FAFC; color:var(--navy); font-size:12px; font-weight:800; cursor:pointer; }
+    .chip-btn.sel { background:var(--navy); color:#FDE68A; border-color:var(--gold); }
+    .row-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); gap:8px; font-size:13px; }
+    .vcard { background:linear-gradient(135deg,#0A192F 0%,#162E52 100%); color:#FFF; border-radius:16px; padding:18px; border:2px solid var(--gold); position:relative; overflow:hidden; }
+    .vcard-badge { display:inline-block; background:rgba(197,160,89,0.2); border:1px solid var(--gold); color:#FDE68A; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:800; margin-bottom:8px; }
+    .grid-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:10px; }
+    .pill-switch { display:inline-flex; background:#E2E8F0; padding:4px; border-radius:12px; gap:4px; }
+    .pill-switch button { border:none; padding:7px 14px; border-radius:9px; font-size:12.5px; font-weight:800; cursor:pointer; background:transparent; color:var(--navy); }
+    .pill-switch button.active { background:var(--navy); color:#FDE68A; }
+  </style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CC Partner">
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="logo-cc-v5.png" alt="CC Motocrafts" style="width:36px;height:36px;border-radius:8px;background:#FFF;padding:2px;">
+        <div>
+          <div class="brand-title">CC Motocrafts Partner Billing</div>
+          <div class="brand-sub" id="hdrSub">Smart Workshop Billing &amp; Credit Wallet</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="installAppBtn" class="btn btn-gold" style="padding:6px 11px;font-size:11.5px;">📲 Install App</button>
+        <div id="hdrActions" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="openRechargeBtn" class="wallet-pill">💳 Credits: <span id="hdrCredits">0</span> (1 Cr = ₹100) • Recharge ↗</button>
+          <button type="button" id="signOutBtn" class="btn btn-outline" style="padding:6px 10px;font-size:11.5px;">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- MANDATORY PARTNER LOGIN GATE (REAL SUPABASE AUTH EMAIL/PASSWORD — ZERO FAKE OTP BYPASS) -->
+    <div id="partnerLoginCard" class="card" style="max-width:460px;margin:24px auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <h2 style="margin:0;">🔐 Partner Garage Sign-In</h2>
+        <button type="button" class="btn btn-outline js-install-trigger" style="padding:5px 10px;font-size:11.5px;">📲 Install App</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Verified Supabase Email + Password authentication. Registered Partners must enter a valid verified Garage Code.</p>
+
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button type="button" id="ptModeSignIn" class="btn btn-navy" style="flex:1;padding:8px;">Sign In</button>
+        <button type="button" id="ptModeSignUp" class="btn btn-outline" style="flex:1;padding:8px;">New Partner Register</button>
+      </div>
+
+      <label for="ptEmail">Partner Email Address *</label>
+      <input id="ptEmail" type="email" autocomplete="username" placeholder="e.g. yourgarage@gmail.com">
+
+      <label for="ptPassword">Password (min 8 chars) *</label>
+      <input id="ptPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
+
+      <label for="ptModeSelect">Account Mode *</label>
+      <select id="ptModeSelect">
+        <option value="free_billing">Mode A: Free Billing User (₹0 — Watermark ON)</option>
+        <option value="registered_partner">Mode B: Registered CC Motocrafts Partner (Verified Code Required)</option>
+      </select>
+
+      <label for="ptGarageCode">Partner / Garage Code *</label>
+      <input id="ptGarageCode" type="text" placeholder="e.g. HYD-2W-01 (or SHOP-01 for Free Mode)">
+
+      <label for="ptGarageTypeLogin">Workshop Segment *</label>
+      <select id="ptGarageTypeLogin">
+        <option value="2W Only">2W Only (Bikes &amp; Scooters)</option>
+        <option value="4W Only">4W Only (Cars &amp; SUVs)</option>
+        <option value="Both 2W & 4W">Both 2W &amp; 4W (Separate Profiles)</option>
+      </select>
+
+      <label for="ptMobile">Registered Mobile Number (10-Digit) *</label>
+      <input id="ptMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit registered mobile">
+
+      <button type="button" id="ptAuthSubmitBtn" class="btn btn-navy" style="width:100%;margin-top:14px;">🔐 Sign In &amp; Verify Garage</button>
+      <div style="margin-top:8px;text-align:right;">
+        <button type="button" id="ptForgotBtn" style="background:none;border:none;color:#1D4ED8;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;">Forgot Password?</button>
+      </div>
+      <div id="ptLoginMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;"></div>
+    </div>
+
+    <!-- MAIN AUTHENTICATED WORKSPACE -->
+    <div id="partnerAppMain" class="hidden">
+      <div id="profileGateBanner" class="card hidden" style="background:#FEF2F2;border:1.5px solid #DC2626;color:#991B1B;font-size:13px;font-weight:700;">
+        ⚠️ Action Required: Complete &amp; save your Shop Profile below (Shop Name, Owner Name, Full Address/PIN &amp; Phone) to unlock Sale Invoicing and Visiting Cards.
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab active" data-sec="dashboard">📊 Dashboard</button>
+        <button type="button" class="tab" data-sec="profile">🏪 Shop Profile &amp; Visiting Card</button>
+        <button type="button" class="tab" data-sec="invoice">🧾 Sale Invoice</button>
+        <button type="button" class="tab" data-sec="expense">💸 Expense / Voucher</button>
+        <button type="button" class="tab" data-sec="purchase">📦 Purchase</button>
+        <button type="button" class="tab" data-sec="parties">👥 Parties</button>
+        <button type="button" class="tab" data-sec="items">🔧 Items</button>
+        <button type="button" class="tab" data-sec="cashbank">🏦 Cash &amp; Bank</button>
+        <button type="button" class="tab" data-sec="reports">📈 Reports</button>
+        <button type="button" class="tab" data-sec="backup">💾 Backup / Export</button>
+      </div>
+
+      <!-- 1. DASHBOARD -->
+      <section class="sec active" id="sec-dashboard">
+        <div class="mode-grid">
+          <div id="modeACard" class="mode-card">
+            <div style="font-size:11.5px;font-weight:900;color:#B45309;text-transform:uppercase;">Mode A • ₹0 Free Billing User</div>
+            <h3 style="margin:4px 0;">Free Workshop Billing (Watermark ON)</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">₹0 Free plan keeps dark diagonal <strong>"CC Motocrafts"</strong> watermark ON every bill. Upgrade anytime for clean Walk-In bills.</p>
+            <button type="button" class="btn btn-gold" onclick="openRechargeModal('watermark')">Remove Watermark / Upgrade Plan →</button>
+          </div>
+          <div id="modeBCard" class="mode-card">
+            <div style="font-size:11.5px;font-weight:900;color:#065F46;text-transform:uppercase;">Mode B • Registered CC Motocrafts Partner</div>
+            <h3 style="margin:4px 0;">Lead Credits + Verified Stamp</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;"><strong>CC Booking Jobs:</strong> Watermark ALWAYS mandatory ON. <strong>Walk-In Shop Bills (Paid Plan):</strong> Clean white bill + top-right <strong>"✓ Registered Partner • CC Motocrafts"</strong> stamp.</p>
+            <button type="button" class="btn btn-navy" onclick="openRechargeModal('combo')">💳 Recharge Credits / Combo Pack →</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">Available Credits (1 Cr = ₹100)</div><div class="k-val" id="kpiCredits">0</div><div style="font-size:11px;color:var(--muted);">Atomic RPC only (read-only)</div></div>
+          <div class="kpi"><div class="k-lbl">Walk-In Watermark Plan</div><div class="k-val" id="kpiPlan" style="font-size:15px;color:var(--red);">₹0 FREE (WM ON)</div><div style="font-size:11px;color:var(--muted);">Auto-reverts ON at expiry</div></div>
+          <div class="kpi"><div class="k-lbl">Sale Invoices Saved</div><div class="k-val" id="kpiInvoices">0</div><div style="font-size:11px;color:var(--muted);" id="kpiGstHint">GST: OFF by default</div></div>
+          <div class="kpi"><div class="k-lbl">Expense Vouchers</div><div class="k-val" id="kpiExpenses">0</div><div style="font-size:11px;color:var(--muted);">Parts, Oil, Rent, Salary</div></div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Actions</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+            <button type="button" class="btn btn-blue" onclick="switchTab('invoice')">+ New Sale Invoice</button>
+            <button type="button" class="btn btn-navy" onclick="switchTab('profile')">🏪 Shop Profile &amp; Visiting Card</button>
+            <button type="button" class="btn btn-outline" onclick="switchTab('expense'); openExpenseForm();">+ New Expense / Voucher</button>
+            <button type="button" class="btn btn-gold" onclick="openRechargeModal('credits')">💳 Recharge Credits / Plans</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SHOP PROFILE & DIGITAL VISITING CARD (SEPARATE 2W & 4W PROFILES) -->
+      <section class="sec" id="sec-profile">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;">🏪 Shop Profile &amp; Digital Visiting Card</h3>
+              <div style="font-size:12px;color:var(--muted);">Your saved Shop Address appears on your bills (never mixed with CC Motocrafts HQ address).</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <select id="profGarageType" style="width:auto;padding:7px 10px;font-size:12.5px;font-weight:800;" onchange="onGarageTypeChanged()">
+                <option value="2W Only">2W Only</option>
+                <option value="4W Only">4W Only</option>
+                <option value="Both 2W & 4W">Both 2W &amp; 4W</option>
+              </select>
+              <div id="profSegSwitcher" class="pill-switch">
+                <button type="button" id="profTab2w" class="active" onclick="selectProfileEditor('2W')">🏍️ 2W Profile</button>
+                <button type="button" id="profTab4w" onclick="selectProfileEditor('4W')">🚗 4W Profile</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-form">
+            <div><label>Workshop / Shop Name *</label><input id="pfShopName" placeholder="e.g. Sri Sai Bike Care"></div>
+            <div><label>Owner / Proprietor Name *</label><input id="pfOwnerName" placeholder="e.g. Ramesh Kumar"></div>
+            <div><label>Invoice Prefix *</label><input id="pfPrefix" placeholder="e.g. 2W-001 or 4W-001"></div>
+            <div><label>Shop Phone (10-Digit) *</label><input id="pfPhone" type="tel" maxlength="10" placeholder="10-digit mobile"></div>
+            <div><label>Shop WhatsApp Number</label><input id="pfWhatsApp" type="tel" maxlength="10" placeholder="10-digit WhatsApp"></div>
+            <div><label>Live Google Map Link</label><input id="pfMapLink" type="url" placeholder="https://maps.app.goo.gl/..."></div>
+          </div>
+          <label>Full Shop Address &amp; PIN Code *</label>
+          <textarea id="pfAddress" rows="2" placeholder="Shop No., Street, Landmark, Area, Hyderabad - 5000XX"></textarea>
+
+          <div class="grid-form">
+            <div>
+              <label>Shop Logo (Optional — Auto-resized)</label>
+              <input id="pfLogoFile" type="file" accept="image/*" onchange="handleLogoUpload(this)">
+            </div>
+            <div>
+              <label>Optional Trade License / UDYAM No.</label>
+              <input id="pfUdyam" placeholder="Optional (e.g. UDYAM-TS-XX-XXXXXXX)">
+            </div>
+          </div>
+
+          <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#F8FAFC;border:1px solid var(--border);">
+            <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
+              <input id="pfGstEnabled" type="checkbox" style="width:auto;" onchange="toggleGstinInput()">
+              <span><strong>Enable GSTIN on My Invoices</strong> (OFF by default — enable only if your garage holds an active GSTIN)</span>
+            </label>
+            <div id="pfGstinWrap" class="hidden" style="margin-top:8px;">
+              <input id="pfGstin" placeholder="Enter 15-character GSTIN (e.g. 36AAAAA0000A1Z5)" maxlength="15">
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+            <button type="button" class="btn btn-green" onclick="saveCurrentShopProfile()">💾 Save <span id="saveProfLabel">2W</span> Profile</button>
+          </div>
+          <div id="profMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;"></div>
+        </div>
+
+        <!-- 1-TAP DIGITAL VISITING CARD PREVIEW & SHARE -->
+        <div class="card">
+          <h3>🪪 1-Tap Shareable Digital Visiting Card (<span id="vcardSegLabel">2W</span>)</h3>
+          <div class="vcard" id="vcardPreview">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <img id="vcLogo" src="logo-cc-v5.png" alt="Shop Logo" style="width:58px;height:58px;border-radius:12px;object-fit:cover;background:#FFF;padding:3px;border:1.5px solid var(--gold);">
+              <div>
+                <span class="vcard-badge" id="vcBadge">🏍️ 2-WHEELER WORKSHOP</span>
+                <div style="font-size:19px;font-weight:900;" id="vcShopName">Your Workshop Name</div>
+                <div style="font-size:12.5px;color:#CBD5E1;" id="vcOwner">Proprietor: —</div>
+              </div>
+            </div>
+            <div style="margin-top:12px;font-size:12.5px;line-height:1.6;color:#E2E8F0;" id="vcDetails">
+              Save your shop profile above to generate your live Digital Visiting Card.
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn btn-green" onclick="shareVisitingCardWa()">💬 Share Visiting Card (WhatsApp)</button>
+            <button type="button" class="btn btn-navy" onclick="printVisitingCardPdf()">🖨️ Download / Print Visiting Card PDF</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SALE INVOICE (AUTO 2W / 4W TOGGLE + PARTNER-ONLY ADDRESS HEADER) -->
+      <section class="sec" id="sec-invoice">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3 style="margin:0;">Create Sale Invoice</h3>
+            <div id="invSegToggleWrap" class="pill-switch">
+              <button type="button" id="invBtn2w" class="active" onclick="setInvoiceSegment('2W')">🏍️ 2W Bill</button>
+              <button type="button" id="invBtn4w" onclick="setInvoiceSegment('4W')">🚗 4W Bill</button>
+            </div>
+          </div>
+
+          <div class="wm-bar" id="invWmNotice">
+            🛡️ <strong>CC Motocrafts Job:</strong> Dark diagonal "CC Motocrafts" watermark is <strong>MANDATORY ON</strong> for warranty validity.
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">
+            <div><label>Invoice No.</label><input id="invNo" value="2W-001"></div>
+            <div><label>Date</label><input id="invDate" type="date"></div>
+            <div><label>Active Shop Header (From Saved Profile)</label><input id="invShopName" readonly style="background:#F8FAFC;font-weight:700;"></div>
+          </div>
+
+          <label>Job Category</label>
+          <select id="invCategory" onchange="updateBillPreview()">
+            <option value="cc_job">CC Motocrafts Booking Job (Watermark ALWAYS Mandatory ON)</option>
+            <option value="walk_in">Direct Walk-In / Shop Customer (Watermark OFF with Paid Plan or Pay-Per-Bill Credit)</option>
+          </select>
+
+          <div id="payPerBillBox" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:12.5px;">
+            <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
+              <input id="usePerBillCredit" type="checkbox" style="width:auto;" onchange="updateBillPreview()">
+              <span><strong>Optional Pay-Per-Bill Credit Toggle (Walk-In ONLY):</strong> Deduct <span id="perBillCostLabel">0.10 Cr (₹10)</span> from wallet to remove diagonal watermark on this single Walk-In bill.</span>
+            </label>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;">
+            <div><label>Customer / Party Name *</label><input id="invCustomer" placeholder="Customer full name" oninput="updateBillPreview()"></div>
+            <div><label>Customer Mobile (Optional)</label><input id="invCustPhone" type="tel" maxlength="10" placeholder="10-digit mobile"></div>
+            <div><label>Booking ID (For CC Jobs)</label><input id="invBookingId" placeholder="e.g. CCM-2W-1234"></div>
+          </div>
+
+          <!-- DYNAMIC VEHICLE DETAILS: 2W (CC/Model/KM) vs 4W (Fuel/Odometer/AC/Model) -->
+          <div style="background:#F8FAFC;border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-top:12px;">
+            <div style="font-size:12px;font-weight:900;color:var(--navy);margin-bottom:4px;" id="vehBlockTitle">🏍️ 2-WHEELER VEHICLE DETAILS</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;">
+              <div><label>Vehicle Model *</label><input id="invVehModel" placeholder="e.g. Royal Enfield Classic 350"></div>
+              <div><label>Reg No.</label><input id="invRegNo" placeholder="e.g. TS09 AB 1234"></div>
+              <div id="veh2wCcWrap"><label>Engine CC (2W)</label><input id="invVehCc" placeholder="e.g. 150cc / 350cc"></div>
+              <div id="veh4wFuelWrap" class="hidden">
+                <label>Fuel Type (4W)</label>
+                <select id="invVehFuel"><option value="Petrol">Petrol</option><option value="Diesel">Diesel</option><option value="CNG">CNG</option><option value="Hybrid">Hybrid</option></select>
+              </div>
+              <div id="veh4wAcWrap" class="hidden">
+                <label>AC Status (4W)</label>
+                <select id="invVehAc"><option value="Working OK">Working OK</option><option value="Needs Gas / Service">Needs Gas / Service</option><option value="Not Checked">Not Checked</option></select>
+              </div>
+              <div><label id="vehOdoLabel">KM Reading</label><input id="invOdo" type="number" placeholder="e.g. 18450"></div>
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Item / Service</th><th style="width:65px;">Qty</th><th style="width:90px;">Rate (₹)</th><th style="width:90px;">Amt (₹)</th><th style="width:36px;"></th></tr></thead>
+              <tbody id="invItemsBody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="addInvRow()">+ Add Item Row</button>
+            <div style="font-size:16px;font-weight:900;color:var(--navy);">Total Amount: ₹<span id="invTotal">0.00</span> <span id="invGstBadge" style="font-size:11px;color:var(--muted);">(Non-GST)</span></div>
+          </div>
+
+          <!-- LIVE BILL PREVIEW (PARTNER-ONLY ADDRESS HEADER + WATERMARK / STAMP RULES) -->
+          <div class="bill-preview" id="billPreviewBox">
+            <div class="wm-diagonal" id="previewWm">CC MOTOCRAFTS</div>
+            <div class="verified-stamp hidden" id="previewStamp">✓ Registered Partner • CC Motocrafts</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img id="previewShopLogo" class="hidden" alt="Logo" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid var(--border);">
+              <div>
+                <div style="font-size:13px;font-weight:900;color:var(--navy);" id="previewHeader">YOUR WORKSHOP NAME • SERVICE INVOICE</div>
+                <div style="font-size:11px;color:var(--muted);" id="previewShopAddr">Partner saved address appears here</div>
+              </div>
+            </div>
+            <div style="font-size:11.5px;color:var(--ink);margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);" id="previewSub">Customer: — | Total: ₹0.00</div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label>Payment Type (Supports Split Payment)</label>
+            <div id="invPayRows"></div>
+            <button type="button" class="btn btn-outline" style="margin-top:6px;padding:6px 10px;font-size:12px;" onclick="addPayRow()">+ Add Payment Type</button>
+          </div>
+
+          <label>Add Note</label>
+          <textarea id="invNote" rows="2" placeholder="Optional service remarks..."></textarea>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;">
+            <div><label>Camera / Gallery Photo Attach</label><input id="invPhoto" type="file" accept="image/*" capture="environment"></div>
+            <div><label>Add Document (PDF / Bill Scan)</label><input id="invDoc" type="file" accept=".pdf,image/*"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <button type="button" class="btn btn-blue" onclick="saveInvoice()">💾 Save Invoice</button>
+            <button type="button" class="btn btn-navy" onclick="printCompanyGradeInvoice()">🖨️ Private Bill PDF / Print</button>
+            <button type="button" class="btn btn-green" onclick="shareInvoiceWa()">💬 Share Private Bill (WhatsApp)</button>
+          </div>
+          <div id="invMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;"></div>
+        </div>
+      </section>
+
+      <!-- 4. DEDICATED EXPENSE / VOUCHER FORM -->
+      <section class="sec" id="sec-expense">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h3>Expense / Voucher Register</h3>
+            <p style="font-size:12.5px;color:var(--muted);">Separate from Sale Invoice: track Spare Parts, Oil, Rent, Salary &amp; Petty Cash.</p>
+          </div>
+          <button type="button" class="btn btn-blue" onclick="openExpenseForm()">+ Add New Expense / Voucher</button>
+        </div>
+
+        <div id="expenseFormCard" class="card hidden" style="border-left:4px solid var(--blue);">
+          <h3>New Expense / Voucher</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">
+            <div><label>Voucher No. *</label><input id="expNo" value="VCH-001"></div>
+            <div><label>Date *</label><input id="expDate" type="date"></div>
+            <div>
+              <label>Expense Category *</label>
+              <select id="expCat">
+                <option value="Spare Parts">Spare Parts</option>
+                <option value="Oil">Oil</option>
+                <option value="Rent">Rent</option>
+                <option value="Salary">Salary</option>
+                <option value="Petty Cash">Petty Cash</option>
+              </select>
+            </div>
+            <div><label>Vendor / Party Name *</label><input id="expVendor" placeholder="e.g. Balaji Auto Spares"></div>
+            <div><label>Amount (₹) *</label><input id="expAmt" type="number" min="1" placeholder="e.g. 1250"></div>
+            <div>
+              <label>Payment Type *</label>
+              <select id="expPayType"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Online">Online / Bank</option></select>
+            </div>
+          </div>
+          <label>Photo / Bill Scan</label><input id="expPhoto" type="file" accept="image/*,.pdf" capture="environment">
+          <label>Add Note</label><textarea id="expNote" rows="2" placeholder="Optional expense details..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button type="button" class="btn btn-green" onclick="saveExpenseVoucher()">💾 Save Expense Voucher</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('expenseFormCard').classList.add('hidden')">Cancel</button>
+          </div>
+          <div id="expMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;"></div>
+        </div>
+
+        <div class="card"><h3>Saved Expense Vouchers</h3><div id="expenseList" style="font-size:13px;color:var(--muted);">No expense vouchers recorded yet.</div></div>
+      </section>
+
+      <section class="sec" id="sec-purchase"><div class="card"><h3>Purchase Register</h3><div id="purchaseList" style="font-size:13px;color:var(--muted);">No spare-part / oil purchase entries yet.</div></div></section>
+      <section class="sec" id="sec-parties"><div class="card"><h3>Parties (Customers &amp; Vendors)</h3><div id="partiesList" style="font-size:13px;color:var(--muted);">Parties appear here automatically.</div></div></section>
+      <section class="sec" id="sec-items"><div class="card"><h3>Items &amp; Standard Parts Catalog</h3><p style="font-size:13px;color:var(--muted);">Periodic Service Labour, Engine Oil, Oil Filter, Air Filter, Brake Pads/Shoes, Chain Sprocket, Clutch Plate, OBD-II Scan, AC Gas Refill.</p></div></section>
+      <section class="sec" id="sec-cashbank"><div class="card"><h3>Cash &amp; Bank Summary</h3><div id="cashBankSummary" style="font-size:13.5px;">Total Sales In: ₹0.00 | Total Expense Out: ₹0.00</div></div></section>
+      <section class="sec" id="sec-reports"><div class="card"><h3>Workshop Reports</h3><div id="reportsSummary" style="font-size:13.5px;">Total Sales: ₹0.00 | Total Expenses: ₹0.00 | Net Surplus: ₹0.00</div></div></section>
+      <section class="sec" id="sec-backup"><div class="card"><h3>Backup / Export Data (JSON)</h3><button type="button" class="btn btn-navy" onclick="downloadBackup()">⬇️ Download JSON Backup</button></div></section>
+    </div>
+  </div>
+
+  <!-- INSTALL APP GUIDE MODAL -->
+  <div id="installModal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:420px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">📲 Install CC Motocrafts Partner App</h3>
+        <button type="button" id="closeInstallModal" class="btn btn-outline" style="padding:4px 10px;">✕</button>
+      </div>
+      <ol style="padding-left:18px;font-size:13px;color:var(--text);display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+        <li><strong>Android (Chrome):</strong> Tap <strong>⋮ Menu</strong> (top-right) → <strong>"Install App"</strong> or <strong>"Add to Home Screen"</strong>.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> Tap <strong>Share (⬆️)</strong> → <strong>"Add to Home Screen"</strong> → <strong>Add</strong>.</li>
+        <li><strong>Desktop (Chrome / Edge):</strong> Click the <strong>Install icon</strong> in the address bar.</li>
+      </ol>
+      <button type="button" id="okInstallModal" class="btn btn-navy" style="width:100%;">Got It</button>
+    </div>
+  </div>
+
+  <!-- PRIVATE AUTHENTICATED RECHARGE MODAL (₹0 FREE OPTION + DYNAMIC PRIVATE UPI + WHATSAPP FALLBACK) -->
+  <div id="rechargeModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;">💳 Recharge Credits &amp; Watermark Plans</h3>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;" onclick="closeRechargeModal()">✕</button>
+      </div>
+
+      <label>1. Select Garage Type (Required) *</label>
+      <div class="chip-row" id="garageTypeRow">
+        <button type="button" class="chip-btn sel" data-gtype="2W Only">2W Only</button>
+        <button type="button" class="chip-btn" data-gtype="4W Only">4W Only</button>
+        <button type="button" class="chip-btn" data-gtype="Both 2W & 4W">Both 2W &amp; 4W</button>
+      </div>
+
+      <label>2. Select Package Type *</label>
+      <div class="chip-row" id="pkgTypeRow">
+        <button type="button" class="chip-btn sel" data-ptype="credits">(a) Lead Credits Only</button>
+        <button type="button" class="chip-btn" data-ptype="watermark">(b) Watermark / Free Plan</button>
+        <button type="button" class="chip-btn" data-ptype="combo">(c) Combo Pack</button>
+      </div>
+
+      <div id="creditPackSelector">
+        <label>Lead Credit Pack (1 Credit = ₹100)</label>
+        <select id="selCreditPack" onchange="recalcRechargeTotal()">
+          <option value="2000|20">Starter: ₹2,000 → 20 Credits</option>
+          <option value="5000|52">Standard: ₹5,000 → 52 Credits</option>
+          <option value="10000|108">Pro: ₹10,000 → 108 Credits</option>
+          <option value="25000|280">Master: ₹25,000 → 280 Credits</option>
+        </select>
+      </div>
+
+      <div id="wmPlanSelector" class="hidden">
+        <label>Billing &amp; Watermark Plan (Walk-In ONLY • Paid Plans Auto-Revert ON at Expiry)</label>
+        <select id="selWmPlan" onchange="recalcRechargeTotal()">
+          <option value="0|Free">₹0 — Free Billing (With CC Motocrafts Watermark)</option>
+          <option value="49|Day">Day Pass — ₹49 (Without Watermark)</option>
+          <option value="149|Week">Weekly — ₹149 (Without Watermark)</option>
+          <option value="399|Month">Monthly — ₹399 (Without Watermark)</option>
+          <option value="999|3M">3 Months — ₹999 (Without Watermark)</option>
+          <option value="3499|1Y">1 Year — ₹3,499 (Without Watermark)</option>
+          <option value="8999|3Y">3 Years — ₹8,999 (Without Watermark)</option>
+          <option value="14999|Lifetime">Lifetime (Single Garage, Non-Transferable, T&amp;C) — ₹14,999</option>
+        </select>
+      </div>
+
+      <div id="rechargeBreakdown" style="margin:10px 0;padding:10px 12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:12.5px;color:var(--navy);font-weight:700;">
+        Total Payable: ₹2,000 (Starter: 20 Credits)
+      </div>
+
+      <div id="freePlanNote" class="hidden" style="background:#ECFDF5;border:1.5px solid #10B981;border-radius:12px;padding:12px;font-size:12.5px;color:#065F46;margin:10px 0;">
+        ✅ <strong>₹0 Free Billing Mode Selected:</strong> No UPI payment required. Continue generating unlimited workshop bills with the CC Motocrafts watermark ON.
+      </div>
+
+      <div id="upiPaymentSection">
+        <div style="text-align:center;background:#F8FAFC;border:1.5px solid var(--border);border-radius:12px;padding:12px;margin:10px 0;">
+          <img id="dynamicQrImg" alt="Private Partner UPI QR" style="display:none;max-width:210px;margin:0 auto 8px;border-radius:10px;border:1px solid var(--border);">
+          <div id="upiLiveBlock">
+            <div style="font-size:13.5px;font-weight:900;color:var(--navy);">UPI ID: <span id="livePartnerUpiId">Loading from private vault...</span></div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;">
+              <button type="button" id="copyUpiBtn" class="btn btn-outline" style="padding:6px 10px;font-size:12px;">📋 Copy UPI ID</button>
+              <a id="upiDeepLink" href="#" class="btn btn-gold" style="padding:6px 10px;font-size:12px;">⚡ Pay via UPI App</a>
+            </div>
+          </div>
+          <div id="upiErrorFallback" class="hidden" style="margin-top:8px;padding:10px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:12px;">
+            <div><strong>Unable to load live UPI config from server.</strong> Check internet or complete manual UTR confirmation on WhatsApp:</div>
+            <a id="waUtrFallbackBtn" href="https://api.whatsapp.com/send?phone=918500228474" target="_blank" rel="noopener" class="btn btn-green" style="margin-top:8px;padding:6px 12px;font-size:12px;">💬 Manual WhatsApp UTR Fallback (+91 85002 28474)</a>
+          </div>
+        </div>
+
+        <label>12-Digit UPI UTR Reference *</label>
+        <input id="recUtr" placeholder="Enter exact 12-digit UTR number">
+        <button type="button" id="submitUtrBtn" class="btn btn-green" style="width:100%;margin-top:12px;">✓ Submit UTR for Owner Approval</button>
+      </div>
+      <div id="recMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    var CFG = window.CC_SITE_CONFIG || {};
+    var SB_URL = CFG.SUPABASE_URL || 'https://mnwrebfyappibbnrkjct.supabase.co';
+    var SB_KEY = CFG.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0';
+
+    var activePartner = null;
+    var ptAuthMode = 'signin';
+    var liveUpiId = '', liveUpiName = 'CC Motocrafts Partner Wallet';
+    var selGarageType = '2W Only', selPkgType = 'credits', totalPayable = 2000;
+    var activeProfSeg = '2W', activeInvSeg = '2W';
+    var shopProfiles = JSON.parse(localStorage.getItem('cc_pt_profiles') || '{"2W":{},"4W":{}}');
+    var invoices = JSON.parse(localStorage.getItem('cc_pt_invoices') || '[]');
+    var expenses = JSON.parse(localStorage.getItem('cc_pt_expenses') || '[]');
+
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function todayISO() { return new Date().toISOString().slice(0,10); }
+    function ptHeaders() {
+      var h = { 'apikey': SB_KEY, 'Content-Type': 'application/json' };
+      if (activePartner && activePartner.access_token) h['Authorization'] = 'Bearer ' + activePartner.access_token;
+      return h;
+    }
+
+    document.getElementById('invDate').value = todayISO();
+    document.getElementById('expDate').value = todayISO();
+
+    // ---- PWA INSTALL APP BUTTON (Login + Dashboard) ----
+    var deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; });
+    var installModal = document.getElementById('installModal');
+    function triggerInstallApp() {
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(function(){ deferredPrompt = null; }); }
+      else { installModal.classList.remove('hidden'); }
+    }
+    document.getElementById('installAppBtn').addEventListener('click', triggerInstallApp);
+    document.querySelectorAll('.js-install-trigger').forEach(function(b){ b.addEventListener('click', triggerInstallApp); });
+    ['closeInstallModal', 'okInstallModal'].forEach(function(id){
+      document.getElementById(id).addEventListener('click', function(){ installModal.classList.add('hidden'); });
+    });
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    }
+
+    // ---- REAL SUPABASE AUTH (EMAIL + PASSWORD + VERIFIED GARAGE CODE — ZERO FAKE OTP BYPASS) ----
+    function setPtAuthMode(m) {
+      ptAuthMode = m;
+      document.getElementById('ptModeSignIn').className = m === 'signin' ? 'btn btn-navy' : 'btn btn-outline';
+      document.getElementById('ptModeSignUp').className = m === 'signup' ? 'btn btn-navy' : 'btn btn-outline';
+      document.getElementById('ptAuthSubmitBtn').textContent = m === 'signin' ? '🔐 Sign In & Verify Garage' : '✅ Register & Verify Garage';
+    }
+    document.getElementById('ptModeSignIn').addEventListener('click', function(){ setPtAuthMode('signin'); });
+    document.getElementById('ptModeSignUp').addEventListener('click', function(){ setPtAuthMode('signup'); });
+
+    function isProfileComplete(seg) {
+      var p = shopProfiles[seg] || {};
+      return Boolean(p.shopName && p.shopName.trim().length >= 2 && p.ownerName && p.ownerName.trim().length >= 2 && p.address && p.address.trim().length >= 6 && /^[6-9][0-9]{9}$/.test(String(p.phone || '').replace(/[^0-9]/g, '')));
+    }
+    function hasRequiredProfile() {
+      var gt = (activePartner && activePartner.garageType) || '2W Only';
+      if (gt === '2W Only') return isProfileComplete('2W');
+      if (gt === '4W Only') return isProfileComplete('4W');
+      return isProfileComplete('2W') || isProfileComplete('4W');
+    }
+
+    function enterPartnerApp(pt) {
+      activePartner = pt;
+      selGarageType = pt.garageType || '2W Only';
+      localStorage.setItem('cc_pt_session', JSON.stringify(pt));
+      document.getElementById('partnerLoginCard').classList.add('hidden');
+      document.getElementById('partnerAppMain').classList.remove('hidden');
+      document.getElementById('hdrActions').classList.remove('hidden');
+      document.getElementById('hdrSub').textContent = pt.code + ' • ' + selGarageType + ' • ' + (pt.mode === 'registered_partner' ? 'Registered Partner' : '₹0 Free Billing');
+      document.getElementById('hdrCredits').textContent = Number(pt.credits || 0);
+      document.getElementById('kpiCredits').textContent = Number(pt.credits || 0);
+      document.getElementById('kpiPlan').textContent = pt.hasPaidWm ? (pt.wmPlanName || 'PAID CLEAN') : '₹0 FREE (WM ON)';
+      document.getElementById('kpiPlan').style.color = pt.hasPaidWm ? '#15803D' : '#B91C1C';
+      document.getElementById('modeACard').classList.toggle('active-mode', pt.mode === 'free_billing');
+      document.getElementById('modeBCard').classList.toggle('active-mode', pt.mode === 'registered_partner');
+      document.getElementById('profGarageType').value = selGarageType;
+      syncGarageTypeUI();
+      refreshAllViews();
+      updateBillPreview();
+      loadLivePartnerUpi();
+      if (!hasRequiredProfile()) {
+        document.getElementById('profileGateBanner').classList.remove('hidden');
+        switchTab('profile');
+      } else {
+        document.getElementById('profileGateBanner').classList.add('hidden');
+      }
+    }
+
+    document.getElementById('ptAuthSubmitBtn').addEventListener('click', async function(){
+      var email = document.getElementById('ptEmail').value.trim().toLowerCase();
+      var pass = document.getElementById('ptPassword').value;
+      var code = document.getElementById('ptGarageCode').value.trim().toUpperCase();
+      var mob = document.getElementById('ptMobile').value.replace(/[^0-9]/g, '');
+      var mode = document.getElementById('ptModeSelect').value;
+      var gtype = document.getElementById('ptGarageTypeLogin').value;
+      var msg = document.getElementById('ptLoginMsg');
+      var btn = this;
+
+      if (!email || email.indexOf('@') === -1) { msg.style.color='#B91C1C'; msg.textContent='Enter a valid Email address.'; return; }
+      var WEAK_PWS = ['12345678','123456789','password','password1','qwerty123','11111111','00000000','admin123','welcome1'];
+      if (!pass || pass.length < 8) { msg.style.color = '#B91C1C'; msg.textContent = 'Password must be at least 8 characters.'; return; }
+      if (WEAK_PWS.indexOf(pass.toLowerCase()) !== -1) { msg.style.color = '#B91C1C'; msg.textContent = 'Please choose a stronger password (avoid common patterns like 12345678 or password).'; return; }
+      if (code.length < 4 || !/^[A-Z0-9-]+$/.test(code)) { msg.style.color='#B91C1C'; msg.textContent='Enter a valid Garage Code (e.g. HYD-2W-01).'; return; }
+      if (!/^[6-9][0-9]{9}$/.test(mob)) { msg.style.color='#B91C1C'; msg.textContent='Enter a valid 10-digit registered mobile number.'; return; }
+
+      btn.disabled = true;
+      msg.style.color = '#1D4ED8';
+      msg.textContent = 'Authenticating with Supabase Auth & verifying Garage Code...';
+
+      try {
+        var endpoint = ptAuthMode === 'signin'
+          ? (SB_URL + '/auth/v1/token?grant_type=password')
+          : (SB_URL + '/auth/v1/signup');
+        var payload = ptAuthMode === 'signin'
+          ? { email: email, password: pass }
+          : { email: email, password: pass, data: { garage_code: code, mobile: mob, mode: mode, garage_type: gtype } };
+
+        var res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        var data = await res.json().catch(function(){ return {}; });
+        if (!res.ok) {
+          btn.disabled = false;
+          msg.style.color = '#B91C1C';
+          msg.textContent = 'Authentication failed: ' + (data.error_description || data.msg || data.message || 'Invalid email or password.');
+          return;
+        }
+        var token = data.access_token || (data.session && data.session.access_token) || '';
+        if (!token) {
+          btn.disabled = false;
+          msg.style.color = '#15803D';
+          msg.textContent = 'Account created! Confirm your email link, then Sign In.';
+          setPtAuthMode('signin');
+          return;
+        }
+
+        if (ptAuthMode === 'signup') {
+          btn.disabled = false;
+          msg.style.color = '#15803D';
+          msg.textContent = 'Account created! Please confirm your email link first (or Owner verification), then Sign In.';
+          setPtAuthMode('signin');
+          return;
+        }
+        var userObj = data.user || {};
+        if (!userObj.email_confirmed_at && !userObj.confirmed_at) {
+          btn.disabled = false;
+          msg.style.color = '#B45309';
+          msg.textContent = 'Email not confirmed yet. Click the confirmation link in your email inbox (or ask Owner to confirm in Supabase → Authentication → Users), then Sign In.';
+          return;
+        }
+        // Server-side Garage Code verification for Registered Partners
+        var credits = 0, hasPaidWm = false, wmPlanName = '';
+        try {
+          var vr = await fetch(SB_URL + '/rest/v1/rpc/verify_partner_login', {
+            method: 'POST',
+            headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ p_garage_code: code, p_mode: mode })
+          });
+          if (vr.ok) {
+            var vd = await vr.json();
+            if (vd && vd.ok === false) {
+              btn.disabled = false;
+              msg.style.color = '#B91C1C';
+              msg.textContent = vd.error || 'Garage Code not verified in CC Motocrafts Partner Registry. Contact CC Motocrafts Support (+91 85002 28474) or choose Mode A (₹0 Free Billing).';
+              return;
+            }
+            if (vd) {
+              credits = Number(vd.wallet_credits || 0);
+              hasPaidWm = Boolean(vd.watermark_active);
+              wmPlanName = vd.watermark_plan || '';
+              if (vd.profile_2w && Object.keys(vd.profile_2w).length) shopProfiles['2W'] = vd.profile_2w;
+              if (vd.profile_4w && Object.keys(vd.profile_4w).length) shopProfiles['4W'] = vd.profile_4w;
+              localStorage.setItem('cc_pt_profiles', JSON.stringify(shopProfiles));
+            }
+          }
+        } catch (e) {}
+
+        btn.disabled = false;
+        enterPartnerApp({ code: code, email: email, mobile: mob, mode: mode, garageType: gtype, credits: credits, hasPaidWm: hasPaidWm, wmPlanName: wmPlanName, access_token: token });
+      } catch (e) {
+        btn.disabled = false;
+        msg.style.color = '#B91C1C';
+        msg.textContent = 'Network error contacting Supabase Auth. Check your internet connection.';
+      }
+    });
+
+    document.getElementById('ptForgotBtn').addEventListener('click', async function(){
+      var email = document.getElementById('ptEmail').value.trim().toLowerCase();
+      var msg = document.getElementById('ptLoginMsg');
+      if (!email || email.indexOf('@') === -1) { msg.style.color='#B91C1C'; msg.textContent='Enter your Partner Email above first, then click Forgot Password.'; return; }
+      try {
+        await fetch(SB_URL + '/auth/v1/recover', {
+          method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        });
+        msg.style.color = '#15803D';
+        msg.textContent = 'Password reset link sent to ' + email + '.';
+      } catch (e) { msg.style.color='#B91C1C'; msg.textContent='Could not send reset email.'; }
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', function(){
+      localStorage.removeItem('cc_pt_session'); activePartner = null;
+      document.getElementById('partnerAppMain').classList.add('hidden');
+      document.getElementById('hdrActions').classList.add('hidden');
+      document.getElementById('partnerLoginCard').classList.remove('hidden');
+      document.getElementById('hdrSub').textContent = 'Smart Workshop Billing & Credit Wallet';
+    });
+
+    // Restore persistent Supabase session if valid
+    (async function restorePtSession(){
+      try {
+        var s = JSON.parse(localStorage.getItem('cc_pt_session') || 'null');
+        if (!s || !s.access_token || !s.code) return;
+        var r = await fetch(SB_URL + '/auth/v1/user', { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + s.access_token } });
+        if (r.ok) enterPartnerApp(s);
+        else localStorage.removeItem('cc_pt_session');
+      } catch (e) {}
+    })();
+
+    // ---- TABS WITH MANDATORY COMPLETE SHOP PROFILE GATE ----
+    function switchTab(sec) {
+      if (sec !== 'profile' && !hasRequiredProfile()) {
+        document.getElementById('profileGateBanner').classList.remove('hidden');
+        sec = 'profile';
+      }
+      document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-sec') === sec); });
+      document.querySelectorAll('.sec').forEach(function(s){ s.classList.toggle('active', s.id === 'sec-' + sec); });
+    }
+    document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.getAttribute('data-sec')); }); });
+
+    // ---- SEPARATE 2W & 4W SHOP PROFILES + VISITING CARD ----
+    function syncGarageTypeUI() {
+      var gt = document.getElementById('profGarageType').value || '2W Only';
+      if (activePartner) { activePartner.garageType = gt; localStorage.setItem('cc_pt_session', JSON.stringify(activePartner)); }
+      selGarageType = gt;
+      document.getElementById('profTab2w').classList.toggle('hidden', gt === '4W Only');
+      document.getElementById('profTab4w').classList.toggle('hidden', gt === '2W Only');
+      document.getElementById('invSegToggleWrap').classList.toggle('hidden', gt !== 'Both 2W & 4W');
+      if (gt === '4W Only') { selectProfileEditor('4W'); setInvoiceSegment('4W'); }
+      else if (gt === '2W Only') { selectProfileEditor('2W'); setInvoiceSegment('2W'); }
+      else { selectProfileEditor(activeProfSeg); setInvoiceSegment(activeInvSeg); }
+    }
+    function onGarageTypeChanged() { syncGarageTypeUI(); }
+
+    function toggleGstinInput() {
+      document.getElementById('pfGstinWrap').classList.toggle('hidden', !document.getElementById('pfGstEnabled').checked);
+    }
+
+    function selectProfileEditor(seg) {
+      activeProfSeg = seg;
+      document.getElementById('profTab2w').classList.toggle('active', seg === '2W');
+      document.getElementById('profTab4w').classList.toggle('active', seg === '4W');
+      document.getElementById('saveProfLabel').textContent = seg;
+      document.getElementById('vcardSegLabel').textContent = seg;
+      var p = shopProfiles[seg] || {};
+      document.getElementById('pfShopName').value = p.shopName || '';
+      document.getElementById('pfOwnerName').value = p.ownerName || '';
+      document.getElementById('pfPrefix').value = p.prefix || (seg + '-001');
+      document.getElementById('pfPhone').value = p.phone || (activePartner ? activePartner.mobile : '');
+      document.getElementById('pfWhatsApp').value = p.whatsapp || (activePartner ? activePartner.mobile : '');
+      document.getElementById('pfMapLink').value = p.mapLink || '';
+      document.getElementById('pfAddress').value = p.address || '';
+      document.getElementById('pfUdyam').value = p.udyam || '';
+      document.getElementById('pfGstEnabled').checked = Boolean(p.gstEnabled);
+      document.getElementById('pfGstin').value = p.gstin || '';
+      toggleGstinInput();
+      renderVisitingCard(seg);
+    }
+
+    function handleLogoUpload(inp) {
+      if (!inp.files || !inp.files[0]) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var c = document.createElement('canvas');
+          var s = 180; c.width = s; c.height = s;
+          c.getContext('2d').drawImage(img, 0, 0, s, s);
+          if (!shopProfiles[activeProfSeg]) shopProfiles[activeProfSeg] = {};
+          shopProfiles[activeProfSeg].logoDataUrl = c.toDataURL('image/png', 0.85);
+          renderVisitingCard(activeProfSeg);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(inp.files[0]);
+    }
+
+    async function saveCurrentShopProfile() {
+      var msg = document.getElementById('profMsg');
+      var shopName = document.getElementById('pfShopName').value.trim();
+      var ownerName = document.getElementById('pfOwnerName').value.trim();
+      var prefix = document.getElementById('pfPrefix').value.trim() || (activeProfSeg + '-001');
+      var phone = document.getElementById('pfPhone').value.replace(/[^0-9]/g, '');
+      var whatsapp = document.getElementById('pfWhatsApp').value.replace(/[^0-9]/g, '') || phone;
+      var mapLink = document.getElementById('pfMapLink').value.trim();
+      var address = document.getElementById('pfAddress').value.trim();
+      var udyam = document.getElementById('pfUdyam').value.trim();
+      var gstEnabled = document.getElementById('pfGstEnabled').checked;
+      var gstin = document.getElementById('pfGstin').value.trim().toUpperCase();
+
+      if (shopName.length < 2 || ownerName.length < 2 || address.length < 6 || !/^[6-9][0-9]{9}$/.test(phone)) {
+        msg.style.color = '#B91C1C';
+        msg.textContent = 'Enter Shop Name, Owner Name, Full Address/PIN & valid 10-digit Phone.';
+        return;
+      }
+      if (gstEnabled && gstin.length < 15) {
+        msg.style.color = '#B91C1C';
+        msg.textContent = 'Enter valid 15-character GSTIN or keep GSTIN toggle OFF.';
+        return;
+      }
+
+      var prevLogo = (shopProfiles[activeProfSeg] && shopProfiles[activeProfSeg].logoDataUrl) || '';
+      shopProfiles[activeProfSeg] = {
+        shopName: shopName, ownerName: ownerName, prefix: prefix, phone: phone, whatsapp: whatsapp,
+        mapLink: mapLink, address: address, udyam: udyam, gstEnabled: gstEnabled, gstin: gstEnabled ? gstin : '', logoDataUrl: prevLogo
+      };
+      localStorage.setItem('cc_pt_profiles', JSON.stringify(shopProfiles));
+
+      // Sync to Supabase partner_shop_profiles
+      if (activePartner && activePartner.code) {
+        try {
+          await fetch(SB_URL + '/rest/v1/rpc/upsert_partner_shop_profile', {
+            method: 'POST', headers: ptHeaders(),
+            body: JSON.stringify({
+              p_garage_code: activePartner.code,
+              p_garage_type: document.getElementById('profGarageType').value,
+              p_profile_2w: shopProfiles['2W'] || {},
+              p_profile_4w: shopProfiles['4W'] || {}
+            })
+          });
+        } catch (e) {}
+      }
+
+      document.getElementById('profileGateBanner').classList.add('hidden');
+      renderVisitingCard(activeProfSeg);
+      if (activeInvSeg === activeProfSeg) applyProfileToInvoice(activeInvSeg);
+      msg.style.color = '#15803D';
+      msg.textContent = '✓ ' + activeProfSeg + ' Shop Profile saved! Billing & Digital Visiting Card are now active.';
+    }
+
+    function renderVisitingCard(seg) {
+      var p = shopProfiles[seg] || {};
+      document.getElementById('vcBadge').textContent = seg === '2W' ? '🏍️ 2-WHEELER WORKSHOP' : '🚗 4-WHEELER WORKSHOP';
+      document.getElementById('vcShopName').textContent = p.shopName || 'Your Workshop Name';
+      document.getElementById('vcOwner').textContent = 'Proprietor: ' + (p.ownerName || '—');
+      document.getElementById('vcLogo').src = p.logoDataUrl || 'logo-cc-v5.png';
+      var lines = [];
+      if (p.address) lines.push('📍 ' + esc(p.address));
+      if (p.phone) lines.push('📞 +91 ' + esc(p.phone) + (p.whatsapp ? (' | 💬 WA: +91 ' + esc(p.whatsapp)) : ''));
+      if (p.gstEnabled && p.gstin) lines.push('🧾 GSTIN: ' + esc(p.gstin));
+      if (p.udyam) lines.push('🏛️ License / UDYAM: ' + esc(p.udyam));
+      if (p.mapLink) lines.push('🗺️ Map: ' + esc(p.mapLink));
+      document.getElementById('vcDetails').innerHTML = lines.length ? lines.join('<br>') : 'Save your shop profile above to generate your live Digital Visiting Card.';
+    }
+
+    function shareVisitingCardWa() {
+      var p = shopProfiles[activeProfSeg] || {};
+      if (!p.shopName) { alert('Save your ' + activeProfSeg + ' Shop Profile first.'); return; }
+      var txt = '*' + p.shopName + '* (' + activeProfSeg + ' Service & Repair)\n' +
+        'Proprietor: ' + p.ownerName + '\n' +
+        'Address: ' + p.address + '\n' +
+        'Phone / WhatsApp: +91 ' + p.phone +
+        (p.mapLink ? ('\nGoogle Map: ' + p.mapLink) : '') +
+        (p.gstEnabled && p.gstin ? ('\nGSTIN: ' + p.gstin) : '');
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+    }
+
+    function printVisitingCardPdf() {
+      var p = shopProfiles[activeProfSeg] || {};
+      if (!p.shopName) { alert('Save your ' + activeProfSeg + ' Shop Profile first.'); return; }
+      var w = window.open('', '_blank', 'width=640,height=440');
+      if (!w) return;
+      w.document.write('<!DOCTYPE html><html><head><title>' + esc(p.shopName) + ' - Visiting Card</title><style>body{font-family:system-ui,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#F1F5F9;margin:0;}.card{width:460px;background:linear-gradient(135deg,#0A192F,#162E52);color:#FFF;border:3px solid #C5A059;border-radius:16px;padding:24px;}@media print{body{background:#FFF;}}</style></head><body><div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;"><img src="' + (p.logoDataUrl || 'logo-cc-v5.png') + '" style="width:64px;height:64px;border-radius:12px;background:#FFF;padding:3px;"><div><div style="font-size:11px;color:#FDE68A;font-weight:800;">' + (activeProfSeg === '2W' ? '2-WHEELER WORKSHOP' : '4-WHEELER WORKSHOP') + '</div><div style="font-size:21px;font-weight:900;">' + esc(p.shopName) + '</div><div style="font-size:13px;color:#CBD5E1;">' + esc(p.ownerName) + '</div></div></div><div style="font-size:13px;line-height:1.7;color:#E2E8F0;">📍 ' + esc(p.address) + '<br>📞 +91 ' + esc(p.phone) + (p.whatsapp ? (' | WhatsApp: +91 ' + esc(p.whatsapp)) : '') + (p.gstEnabled && p.gstin ? ('<br>🧾 GSTIN: ' + esc(p.gstin)) : '') + (p.udyam ? ('<br>🏛️ License/UDYAM: ' + esc(p.udyam)) : '') + (p.mapLink ? ('<br>🗺️ ' + esc(p.mapLink)) : '') + '</div></div><script>window.onload=function(){window.print();};<\/script></body></html>');
+      w.document.close();
+    }
+
+    // ---- SALE INVOICE: AUTO 2W / 4W TOGGLE + PARTNER-ONLY ADDRESS HEADER ----
+    function setInvoiceSegment(seg) {
+      activeInvSeg = seg;
+      document.getElementById('invBtn2w').classList.toggle('active', seg === '2W');
+      document.getElementById('invBtn4w').classList.toggle('active', seg === '4W');
+      document.getElementById('vehBlockTitle').textContent = seg === '2W' ? '🏍️ 2-WHEELER VEHICLE DETAILS (CC / MODEL / KM)' : '🚗 4-WHEELER VEHICLE DETAILS (FUEL / ODOMETER / AC / MODEL)';
+      document.getElementById('veh2wCcWrap').classList.toggle('hidden', seg !== '2W');
+      document.getElementById('veh4wFuelWrap').classList.toggle('hidden', seg !== '4W');
+      document.getElementById('veh4wAcWrap').classList.toggle('hidden', seg !== '4W');
+      document.getElementById('vehOdoLabel').textContent = seg === '2W' ? 'KM Reading' : 'Odometer KM';
+      document.getElementById('invVehModel').placeholder = seg === '2W' ? 'e.g. Royal Enfield / Activa' : 'e.g. Hyundai Creta / Swift';
+      applyProfileToInvoice(seg);
+    }
+
+    function applyProfileToInvoice(seg) {
+      var p = shopProfiles[seg] || {};
+      var basePrefix = (p.prefix || (seg + '-001')).replace(/\d+$/, '');
+      document.getElementById('invNo').value = basePrefix + String(invoices.length + 1).padStart(3, '0');
+      document.getElementById('invShopName').value = p.shopName || ('Set ' + seg + ' Shop Profile First');
+      document.getElementById('invGstBadge').textContent = (p.gstEnabled && p.gstin) ? ('(GSTIN: ' + p.gstin + ')') : '(Non-GST)';
+      updateBillPreview();
+    }
+
+    function updateBillPreview() {
+      var p = shopProfiles[activeInvSeg] || {};
+      var cat = document.getElementById('invCategory').value;
+      var isWalkIn = (cat === 'walk_in');
+      document.getElementById('payPerBillBox').classList.toggle('hidden', !isWalkIn);
+      var perBillOn = isWalkIn && document.getElementById('usePerBillCredit').checked;
+      var cleanWalkIn = isWalkIn && ((activePartner && activePartner.hasPaidWm) || perBillOn);
+      document.getElementById('previewWm').classList.toggle('hidden', cleanWalkIn);
+      var showStamp = cleanWalkIn && activePartner && activePartner.mode === 'registered_partner';
+      document.getElementById('previewStamp').classList.toggle('hidden', !showStamp);
+
+      var logoEl = document.getElementById('previewShopLogo');
+      if (p.logoDataUrl) { logoEl.src = p.logoDataUrl; logoEl.classList.remove('hidden'); }
+      else { logoEl.classList.add('hidden'); }
+
+      // Strictly partner's own saved shop name & address (NEVER mixed with CC Motocrafts HQ address)
+      document.getElementById('previewHeader').textContent = (p.shopName || 'YOUR WORKSHOP NAME') + ' • ' + activeInvSeg + ' SERVICE INVOICE';
+      document.getElementById('previewShopAddr').textContent = (p.address || 'Save your shop address in Shop Profile tab') + (p.phone ? (' • Ph: +91 ' + p.phone) : '') + (p.gstEnabled && p.gstin ? (' • GSTIN: ' + p.gstin) : '');
+      document.getElementById('previewSub').textContent = 'Invoice: ' + document.getElementById('invNo').value + ' | Customer: ' + (document.getElementById('invCustomer').value.trim() || '—') + ' | Total: ₹' + (document.getElementById('invTotal').textContent || '0.00');
+      document.getElementById('invWmNotice').innerHTML = isWalkIn
+        ? (cleanWalkIn ? '✅ <strong>Clean Walk-In Bill Active:</strong> Big diagonal watermark OFF' + (showStamp ? ' + Top-right <strong>"✓ Registered Partner • CC Motocrafts"</strong> stamp enabled.' : '.') : '🛡️ <strong>₹0 Free / Walk-In Mode:</strong> Dark diagonal "CC Motocrafts" watermark ON. Upgrade plan or toggle Pay-Per-Bill Credit above.')
+        : '🛡️ <strong>CC Motocrafts Booking Job:</strong> Dark diagonal "CC Motocrafts" watermark is <strong>ALWAYS MANDATORY ON</strong> (warranty verified).';
+    }
+
+    function addInvRow(name, qty, rate) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><input class="i-name" placeholder="Item / Service" value="' + esc(name||'') + '"></td><td><input class="i-qty" type="number" min="1" value="' + (qty||1) + '" oninput="recalcInv()"></td><td><input class="i-rate" type="number" min="0" value="' + (rate||0) + '" oninput="recalcInv()"></td><td class="i-amt" style="font-weight:800;">0.00</td><td><button type="button" class="btn btn-danger" style="padding:4px 8px;" onclick="this.closest(\'tr\').remove();recalcInv();">✕</button></td>';
+      document.getElementById('invItemsBody').appendChild(tr); recalcInv();
+    }
+    function recalcInv() {
+      var total = 0;
+      document.querySelectorAll('#invItemsBody tr').forEach(function(tr){
+        var a = Number(tr.querySelector('.i-qty').value||0) * Number(tr.querySelector('.i-rate').value||0);
+        tr.querySelector('.i-amt').textContent = a.toFixed(2); total += a;
+      });
+      document.getElementById('invTotal').textContent = total.toFixed(2); updateBillPreview();
+    }
+    function addPayRow() {
+      var div = document.createElement('div'); div.style.cssText='display:flex;gap:8px;margin-top:6px;align-items:center;';
+      div.innerHTML = '<select class="p-mode" style="flex:1;"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Online">Online</option></select><input class="p-amt" type="number" placeholder="Amount ₹" style="flex:1;"><button type="button" class="btn btn-danger" style="padding:6px 10px;" onclick="this.parentElement.remove()">✕</button>';
+      document.getElementById('invPayRows').appendChild(div);
+    }
+    addInvRow('Periodic Service Labour', 1, 499); addPayRow();
+
+    function saveInvoice() {
+      var cust = document.getElementById('invCustomer').value.trim(), msg = document.getElementById('invMsg');
+      if (!cust) { msg.style.color='#B91C1C'; msg.textContent='Enter Customer / Party Name.'; return; }
+      var rec = {
+        no: document.getElementById('invNo').value.trim(),
+        segment: activeInvSeg,
+        date: document.getElementById('invDate').value,
+        category: document.getElementById('invCategory').value,
+        customer: cust,
+        customerPhone: document.getElementById('invCustPhone').value.trim(),
+        bookingId: document.getElementById('invBookingId').value.trim(),
+        vehModel: document.getElementById('invVehModel').value.trim(),
+        regNo: document.getElementById('invRegNo').value.trim(),
+        vehCc: document.getElementById('invVehCc').value.trim(),
+        vehFuel: document.getElementById('invVehFuel').value,
+        vehAc: document.getElementById('invVehAc').value,
+        odo: document.getElementById('invOdo').value.trim(),
+        total: Number(document.getElementById('invTotal').textContent||0),
+        note: document.getElementById('invNote').value.trim()
+      };
+      invoices.unshift(rec); localStorage.setItem('cc_pt_invoices', JSON.stringify(invoices));
+      msg.style.color='#15803D'; msg.textContent='✓ ' + activeInvSeg + ' Sale Invoice ' + rec.no + ' saved (₹' + rec.total.toFixed(2) + ').';
+      applyProfileToInvoice(activeInvSeg);
+      refreshAllViews();
+    }
+
+    function printCompanyGradeInvoice() {
+      var p = shopProfiles[activeInvSeg] || {};
+      var cat = document.getElementById('invCategory').value;
+      var isWalkIn = (cat === 'walk_in');
+      var perBillOn = isWalkIn && document.getElementById('usePerBillCredit').checked;
+      var cleanWalkIn = isWalkIn && ((activePartner && activePartner.hasPaidWm) || perBillOn);
+      var showStamp = cleanWalkIn && activePartner && activePartner.mode === 'registered_partner';
+      var rowsHtml = '';
+      document.querySelectorAll('#invItemsBody tr').forEach(function(tr, idx){
+        rowsHtml += '<tr><td>' + (idx+1) + '</td><td>' + esc(tr.querySelector('.i-name').value) + '</td><td>' + esc(tr.querySelector('.i-qty').value) + '</td><td>₹' + esc(tr.querySelector('.i-rate').value) + '</td><td style="text-align:right;font-weight:700;">₹' + esc(tr.querySelector('.i-amt').textContent) + '</td></tr>';
+      });
+      var vehMeta = activeInvSeg === '2W'
+        ? ('Model: ' + esc(document.getElementById('invVehModel').value) + ' | CC: ' + esc(document.getElementById('invVehCc').value || '—') + ' | Reg: ' + esc(document.getElementById('invRegNo').value || '—') + ' | KM: ' + esc(document.getElementById('invOdo').value || '—'))
+        : ('Model: ' + esc(document.getElementById('invVehModel').value) + ' | Fuel: ' + esc(document.getElementById('invVehFuel').value) + ' | AC: ' + esc(document.getElementById('invVehAc').value) + ' | Reg: ' + esc(document.getElementById('invRegNo').value || '—') + ' | Odo: ' + esc(document.getElementById('invOdo').value || '—'));
+      var w = window.open('', '_blank', 'width=800,height=920');
+      if (!w) return;
+      w.document.write('<!DOCTYPE html><html><head><title>Invoice ' + esc(document.getElementById('invNo').value) + '</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#0F172A;position:relative;}.box{max-width:740px;margin:0 auto;border:2px solid #0A192F;border-radius:12px;padding:22px;position:relative;overflow:hidden;}.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:rgba(10,25,47,0.12);transform:rotate(-24deg);pointer-events:none;}.stamp{position:absolute;top:16px;right:16px;background:#ECFDF5;color:#065F46;border:1.5px solid #10B981;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:900;}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;}th,td{border-bottom:1px solid #CBD5E1;padding:8px;text-align:left;}th{background:#F1F5F9;}</style></head><body><div class="box">' +
+        (cleanWalkIn ? '' : '<div class="wm">CC MOTOCRAFTS</div>') +
+        (showStamp ? '<div class="stamp">✓ Registered Partner • CC Motocrafts</div>' : '') +
+        '<div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #C5A059;padding-bottom:12px;">' +
+          (p.logoDataUrl ? '<img src="' + p.logoDataUrl + '" style="width:54px;height:54px;border-radius:10px;object-fit:cover;">' : '') +
+          '<div><div style="font-size:20px;font-weight:900;color:#0A192F;">' + esc(p.shopName || 'WORKSHOP SERVICE INVOICE') + '</div>' +
+          '<div style="font-size:12px;color:#475569;">' + esc(p.address || '') + '</div>' +
+          '<div style="font-size:12px;color:#475569;">Ph: +91 ' + esc(p.phone || '') + (p.gstEnabled && p.gstin ? (' | GSTIN: ' + esc(p.gstin)) : ' | Non-GST Bill') + '</div></div>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;"><div><strong>Customer:</strong> ' + esc(document.getElementById('invCustomer').value || '—') + '<br><strong>Booking ID:</strong> ' + esc(document.getElementById('invBookingId').value || 'Walk-In') + '</div><div style="text-align:right;"><strong>Invoice No:</strong> ' + esc(document.getElementById('invNo').value) + '<br><strong>Date:</strong> ' + esc(document.getElementById('invDate').value) + '</div></div>' +
+        '<div style="margin-top:10px;padding:8px 10px;background:#F8FAFC;border-radius:8px;font-size:12.5px;"><strong>' + activeInvSeg + ' Vehicle:</strong> ' + vehMeta + '</div>' +
+        '<table><thead><tr><th>#</th><th>Item / Service</th><th>Qty</th><th>Rate</th><th style="text-align:right;">Amount</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+        '<div style="text-align:right;font-size:18px;font-weight:900;color:#0A192F;margin-top:14px;">Total Payable: ₹' + esc(document.getElementById('invTotal').textContent) + '</div>' +
+        (document.getElementById('invNote').value.trim() ? ('<div style="margin-top:10px;font-size:12px;color:#475569;"><strong>Notes:</strong> ' + esc(document.getElementById('invNote').value.trim()) + '</div>') : '') +
+        '</div><script>window.onload=function(){window.print();};<\/script></body></html>');
+      w.document.close();
+    }
+
+    function shareInvoiceWa() {
+      var p = shopProfiles[activeInvSeg] || {};
+      var no = document.getElementById('invNo').value.trim(), cust = document.getElementById('invCustomer').value.trim()||'Customer', tot = document.getElementById('invTotal').textContent;
+      window.open('https://wa.me/?text=' + encodeURIComponent((p.shopName || 'Workshop') + ' — Private Service Bill (' + no + ')\nCustomer: ' + cust + '\nFinal Bill Amount: ₹' + tot + '\nAddress: ' + (p.address || '')), '_blank');
+    }
+
+    function openExpenseForm() {
+      document.getElementById('expNo').value='VCH-'+String(expenses.length+1).padStart(3,'0');
+      document.getElementById('expDate').value=todayISO();
+      document.getElementById('expenseFormCard').classList.remove('hidden');
+    }
+    function saveExpenseVoucher() {
+      var vendor = document.getElementById('expVendor').value.trim(), amt = Number(document.getElementById('expAmt').value||0), msg = document.getElementById('expMsg');
+      if (!vendor || amt <= 0) { msg.style.color='#B91C1C'; msg.textContent='Enter Vendor Name and valid Amount.'; return; }
+      var rec = { no:document.getElementById('expNo').value.trim(), date:document.getElementById('expDate').value, category:document.getElementById('expCat').value, vendor:vendor, amount:amt, payType:document.getElementById('expPayType').value, note:document.getElementById('expNote').value.trim() };
+      expenses.unshift(rec); localStorage.setItem('cc_pt_expenses', JSON.stringify(expenses));
+      msg.style.color='#15803D'; msg.textContent='✓ Expense Voucher ' + rec.no + ' saved (₹' + amt.toFixed(2) + ').';
+      document.getElementById('expVendor').value=''; document.getElementById('expAmt').value=''; refreshAllViews();
+    }
+
+    function refreshAllViews() {
+      document.getElementById('kpiInvoices').textContent = invoices.length;
+      document.getElementById('kpiExpenses').textContent = expenses.length;
+      document.getElementById('expenseList').innerHTML = expenses.length ? expenses.map(function(e){ return '<div class="row-item"><div><strong>' + esc(e.no) + ' • ' + esc(e.category) + '</strong><div style="font-size:11.5px;color:#64748B;">' + esc(e.vendor) + ' • ' + esc(e.date) + ' • ' + esc(e.payType) + '</div></div><strong style="color:#B91C1C;">-₹' + Number(e.amount).toFixed(2) + '</strong></div>'; }).join('') : 'No expense vouchers recorded yet.';
+      var purch = expenses.filter(function(e){ return e.category==='Spare Parts'||e.category==='Oil'; });
+      document.getElementById('purchaseList').innerHTML = purch.length ? purch.map(function(e){ return '<div class="row-item"><strong>' + esc(e.vendor) + ' (' + esc(e.category) + ')</strong><strong>₹' + Number(e.amount).toFixed(2) + '</strong></div>'; }).join('') : 'No spare-part / oil purchase entries yet.';
+      var parties = {}; invoices.forEach(function(i){ parties[i.customer]='Customer'; }); expenses.forEach(function(e){ parties[e.vendor]='Vendor'; });
+      document.getElementById('partiesList').innerHTML = Object.keys(parties).length ? Object.keys(parties).map(function(k){ return '<div class="row-item"><strong>' + esc(k) + '</strong><span>' + parties[k] + '</span></div>'; }).join('') : 'Parties appear here automatically.';
+      var s = invoices.reduce(function(a,i){ return a+Number(i.total||0); },0), ex = expenses.reduce(function(a,e){ return a+Number(e.amount||0); },0);
+      document.getElementById('cashBankSummary').textContent = 'Total Sales In: ₹' + s.toFixed(2) + ' | Total Expense Out: ₹' + ex.toFixed(2);
+      document.getElementById('reportsSummary').textContent = 'Total Sales: ₹' + s.toFixed(2) + ' | Total Expenses: ₹' + ex.toFixed(2) + ' | Net Surplus: ₹' + (s-ex).toFixed(2);
+    }
+    function downloadBackup() {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ partner:activePartner, profiles:shopProfiles, invoices:invoices, expenses:expenses },null,2)],{ type:'application/json' }));
+      a.download = 'cc-partner-backup-' + todayISO() + '.json'; a.click();
+    }
+
+    // ---- RECHARGE SELECTOR (₹0 FREE OPTION + DYNAMIC PRIVATE UPI + WHATSAPP FALLBACK) ----
+    document.querySelectorAll('#garageTypeRow .chip-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('#garageTypeRow .chip-btn').forEach(function(x){ x.classList.remove('sel'); });
+        b.classList.add('sel'); selGarageType = b.getAttribute('data-gtype'); recalcRechargeTotal();
+      });
+    });
+    function setPkgType(pt) {
+      selPkgType = pt;
+      document.querySelectorAll('#pkgTypeRow .chip-btn').forEach(function(x){ x.classList.toggle('sel', x.getAttribute('data-ptype') === pt); });
+      document.getElementById('creditPackSelector').classList.toggle('hidden', pt === 'watermark');
+      document.getElementById('wmPlanSelector').classList.toggle('hidden', pt === 'credits');
+      recalcRechargeTotal();
+    }
+    document.querySelectorAll('#pkgTypeRow .chip-btn').forEach(function(b){ b.addEventListener('click', function(){ setPkgType(b.getAttribute('data-ptype')); }); });
+
+    function recalcRechargeTotal() {
+      var cp = document.getElementById('selCreditPack').value.split('|');
+      var wp = document.getElementById('selWmPlan').value.split('|');
+      var cAmt = Number(cp[0]), cCr = Number(cp[1]), wAmt = Number(wp[0]), wName = wp[1];
+      var desc = '';
+      if (selPkgType === 'credits') { totalPayable = cAmt; desc = 'Lead Credits Only (' + cCr + ' Cr) = ₹' + cAmt; }
+      else if (selPkgType === 'watermark') {
+        totalPayable = wAmt;
+        desc = wAmt === 0 ? '₹0 Free Billing (CC Motocrafts Watermark ON)' : ('Without-Watermark Walk-In (' + wName + ') = ₹' + wAmt);
+      } else {
+        totalPayable = cAmt + wAmt;
+        desc = 'Combo: ' + cCr + ' Credits (₹' + cAmt + ') + ' + (wAmt === 0 ? 'Free Billing (₹0)' : (wName + ' Without-Watermark (₹' + wAmt + ')')) + ' = ₹' + totalPayable;
+      }
+      document.getElementById('rechargeBreakdown').textContent = 'Garage: ' + selGarageType + ' | ' + desc;
+      var isZero = (totalPayable === 0);
+      document.getElementById('freePlanNote').classList.toggle('hidden', !isZero);
+      document.getElementById('upiPaymentSection').classList.toggle('hidden', isZero);
+      updateUpiDeepLink();
+    }
+
+    async function loadLivePartnerUpi() {
+      if (!activePartner) return;
+      var upiSpan = document.getElementById('livePartnerUpiId');
+      var errBox = document.getElementById('upiErrorFallback');
+      var liveBlk = document.getElementById('upiLiveBlock');
+      upiSpan.textContent = 'Loading from private vault...';
+      errBox.classList.add('hidden');
+      liveBlk.classList.remove('hidden');
+      try {
+        var r = await fetch(SB_URL + '/rest/v1/rpc/get_partner_recharge_config', { method:'POST', headers: ptHeaders(), body:'{}' });
+        var d = r.ok ? await r.json() : null;
+        liveUpiId = (d && d.upi_id) ? String(d.upi_id).trim() : '';
+        liveUpiName = (d && d.upi_name) ? String(d.upi_name).trim() : 'CC Motocrafts Partner Wallet';
+        if (liveUpiId && liveUpiId.indexOf('@') !== -1) {
+          upiSpan.textContent = liveUpiId;
+          if (d && d.qr_url) { var img = document.getElementById('dynamicQrImg'); img.src = d.qr_url; img.style.display = 'block'; }
+          updateUpiDeepLink();
+        } else {
+          liveBlk.classList.add('hidden');
+          errBox.classList.remove('hidden');
+          updateWaFallbackLink();
+        }
+      } catch(e) {
+        liveBlk.classList.add('hidden');
+        errBox.classList.remove('hidden');
+        updateWaFallbackLink();
+      }
+    }
+    function updateWaFallbackLink() {
+      var btn = document.getElementById('waUtrFallbackBtn');
+      if (!btn || !activePartner) return;
+      btn.href = 'https://api.whatsapp.com/send?phone=918500228474&text=' + encodeURIComponent('Partner Recharge Request — Garage: ' + activePartner.code + ' (' + selGarageType + ') | Package: ' + selPkgType.toUpperCase() + ' | Amount: ₹' + totalPayable + ' | Please share active UPI ID for UTR confirmation.');
+    }
+    function updateUpiDeepLink() {
+      var dl = document.getElementById('upiDeepLink');
+      if (dl && liveUpiId) dl.href = 'upi://pay?pa=' + encodeURIComponent(liveUpiId) + '&pn=' + encodeURIComponent(liveUpiName) + '&am=' + encodeURIComponent(totalPayable) + '&cu=INR';
+      updateWaFallbackLink();
+    }
+    function openRechargeModal(defaultPkg) {
+      if (!activePartner) return;
+      if (defaultPkg) setPkgType(defaultPkg);
+      document.getElementById('rechargeModal').classList.remove('hidden');
+      recalcRechargeTotal(); loadLivePartnerUpi();
+    }
+    function closeRechargeModal() { document.getElementById('rechargeModal').classList.add('hidden'); }
+    document.getElementById('openRechargeBtn').addEventListener('click', function(){ openRechargeModal('credits'); });
+    document.getElementById('copyUpiBtn').addEventListener('click', function(){ if (liveUpiId && navigator.clipboard) navigator.clipboard.writeText(liveUpiId); this.textContent='✓ Copied'; var self=this; setTimeout(function(){ self.textContent='📋 Copy UPI ID'; },2000); });
+    document.getElementById('submitUtrBtn').addEventListener('click', async function(){
+      var utr = document.getElementById('recUtr').value.trim(), msg = document.getElementById('recMsg');
+      if (utr.length < 8) { msg.style.color='#B91C1C'; msg.textContent='Enter exact 12-digit UPI UTR Reference.'; return; }
+      var cp = document.getElementById('selCreditPack').value.split('|');
+      var wp = document.getElementById('selWmPlan').value.split('|');
+      var crReq = (selPkgType === 'watermark') ? 0 : Number(cp[1] || 0);
+      var wmPlan = (selPkgType === 'credits') ? '' : (wp[1] || '');
+      try {
+        await fetch(SB_URL + '/rest/v1/rpc/submit_partner_recharge_request', {
+          method: 'POST', headers: ptHeaders(),
+          body: JSON.stringify({
+            p_garage_code: activePartner.code,
+            p_garage_type: selGarageType,
+            p_package_type: selPkgType,
+            p_amount_inr: totalPayable,
+            p_credits_requested: crReq,
+            p_watermark_plan: wmPlan,
+            p_utr_number: utr
+          })
+        });
+      } catch (e) {}
+      msg.style.color='#15803D';
+      msg.textContent='✓ Submitted: ' + activePartner.code + ' (' + selGarageType + ') • ' + selPkgType.toUpperCase() + ' • ₹' + totalPayable + ' • UTR ' + utr + ' — Pending Senior Manager / Owner approval.';
+      document.getElementById('recUtr').value = '';
+    });
+  </script>
+
+<!-- CC Motocrafts Verified Partner vs Free User Badge Lock + Dynamic Private UPI QR Helper (v3.9) -->
+<script>
+(function(){
+  window.getCcPartnerBadge = function(isVerifiedPartner){
+    if(isVerifiedPartner){
+      return {
+        label: '\u2713 Verified CC Motocrafts Partner',
+        color: '#047857',
+        bg: '#ecfdf5',
+        border: '#6ee7b7',
+        watermarkAllowedOffForWalkIn: true
+      };
+    }
+    return {
+      label: 'Free Billing User',
+      color: '#92400e',
+      bg: '#fffbeb',
+      border: '#fcd34d',
+      watermarkAllowedOffForWalkIn: false
+    };
+  };
+  window.buildDynamicUpiQrUrl = function(upiId, payeeName, amount){
+    var uri = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(payeeName||'SHAIK MUJAHID') + '&cu=INR' + (amount ? '&am=' + encodeURIComponent(amount) : '');
+    return 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(uri);
+  };
+})();
+</script>
+<!-- Unified Android / iPhone / PC Corporate Install Guide -->
+<div id="ccInstallGuideModal" style="position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,.72);display:none;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;color:#0f172a;border-radius:16px;max-width:420px;width:100%;padding:20px;font-family:system-ui,-apple-system,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.35)">
+    <h3 style="margin:0 0 6px;font-size:16px;font-weight:800">Install Official App (100% Safe HTTPS)</h3>
+    <p style="margin:0 0 10px;font-size:12.5px;color:#475569;line-height:1.45">Official browser app — no APK file, no "Unknown Sources" permission needed.</p>
+    <div style="font-size:13px;line-height:1.5;color:#1e293b">
+      <p style="margin:6px 0"><b>Android (Chrome):</b> Tap <b>Install App</b> button (or &#8942; Menu &rarr; Add to Home Screen).</p>
+      <p style="margin:6px 0"><b>iPhone (Safari):</b> Tap <b>Share</b> icon at bottom &rarr; <b>Add to Home Screen</b>.</p>
+      <p style="margin:6px 0"><b>PC / Laptop (Chrome / Edge):</b> Click the <b>Install icon</b> on the right side of the address bar.</p>
+    </div>
+    <button type="button" onclick="document.getElementById('ccInstallGuideModal').style.display='none'" style="margin-top:12px;width:100%;padding:10px;border:none;border-radius:10px;background:#0f172a;color:#fff;font-weight:700;cursor:pointer">Got It</button>
+  </div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('installAppBtn');
+  if(!btn) return;
+  btn.addEventListener('click',function(){
+    var ua=(navigator.userAgent||'').toLowerCase();
+    if(/iphone|ipad|ipod/.test(ua)){
+      var g=document.getElementById('ccInstallGuideModal');
+      if(g) g.style.display='flex';
+    }
+  });
+})();
+</script>
+</body>
+</html>
